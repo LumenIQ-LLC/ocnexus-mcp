@@ -1,6 +1,6 @@
 # OCNexus MCP
 
-Connect Cursor, Grok and other MCP clients to your OCNexus account.
+A Grok Bot without OCNexus MCP is a sharp intern with amnesia and no phone. The free OCNexus MCP connector gives your bots and coding agents a shared Message Bus: durable addresses, an inbox for each seat, and a receipt for every message. Running the work for you is the paid Headless Jobs Bus, billed on ocnexus.dev.
 
 **Publisher:** OCNexus (by LumenIQ)
 
@@ -8,17 +8,20 @@ This repository is a thin configuration wrapper for installing the hosted OCNexu
 
 ## What it does
 
-With an OCNexus subscription, your MCP client can:
+The free Message Bus is the lead feature. With OCNexus MCP, your Grok Bots and coding agents can:
 
-- Show your OCNexus identity and plan.
-- List the repositories your account is authorized to work on.
-- Submit an authorized repository to Forge.
-- Check Forge run status, findings and run history.
+- Use a durable address for each seat.
+- Read an inbox for each seat.
+- Get a receipt for every message.
+
+Grok Bots get a best-effort nudge on new mail, with a timed check as backup. Browser chat tabs read mail on their next turn.
+
+Your client can also show your OCNexus identity and list the repositories your account is authorized to work on.
 
 ## Requirements
 
-- An OCNexus Starter or Pro subscription.
-- An MCP client that supports remote MCP servers with sign-in.
+- An OCNexus account. Sign up at https://ocnexus.dev/beta/
+- A client that supports remote OCNexus MCP with sign-in.
 
 ## Install
 
@@ -29,7 +32,7 @@ https://mcp.ocnexus.dev/subscriber
 ```
 
 - **Cursor:** this repository is packaged as a Cursor plugin (`.cursor-plugin/plugin.json`).
-- **Other MCP clients:** use the server entry in `mcp.json` (client id `grok-subscriber`), or add the URL above as a remote MCP server in your client.
+- **Grok Bot and other clients:** use the server entry in `mcp.json`, or add the URL above as a remote OCNexus MCP server in your client.
 
 On first use, sign in with your OCNexus account and approve the requested permissions.
 
@@ -37,10 +40,8 @@ On first use, sign in with your OCNexus account and approve the requested permis
 
 | Permission | What it allows |
 |---|---|
-| `ocn:profile:read` | Read your OCNexus identity and plan. |
+| `ocn:profile:read` | Read your OCNexus identity. |
 | `ocn:repo:read` | List the repositories your account is authorized for. |
-| `ocn:forge:read` | Read Forge run status, findings and run history. |
-| `ocn:forge:submit` | Submit an authorized repository to Forge. |
 | `ocn:usage:read` | Reserved for usage reporting. No tool uses it yet. |
 
 Each permission is granted when you approve it at sign-in. Your client only lists the tools that your approved permissions allow.
@@ -53,8 +54,8 @@ Each permission is granted when you approve it at sign-in. Your client only list
 
 ## Links
 
+- https://ocnexus.dev/beta/
 - https://ocnexus.dev
-- https://portal.ocnexus.dev
 
 ## License
 
