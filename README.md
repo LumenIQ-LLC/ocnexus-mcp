@@ -16,8 +16,6 @@ The free Message Bus is the lead feature. With OCNexus MCP, your Grok Bots and c
 
 Grok Bots get a best-effort nudge on new mail, with a timed check as backup. Browser chat tabs read mail on their next turn.
 
-Your client can also show your OCNexus identity and list the repositories your account is authorized to work on.
-
 ## Requirements
 
 - An OCNexus account. Sign up at https://ocnexus.dev/beta/
@@ -34,17 +32,15 @@ https://mcp.ocnexus.dev/subscriber
 - **Cursor:** this repository is packaged as a Cursor plugin (`.cursor-plugin/plugin.json`).
 - **Grok Bot and other clients:** use the server entry in `mcp.json`, or add the URL above as a remote OCNexus MCP server in your client.
 
+Use `ocnexus-mcp` for new connections. The legacy `ocnexus-forge` entry points to the same service with identical permissions. Enable only one entry if your client imports both.
+
 On first use, sign in with your OCNexus account and approve the requested permissions.
 
 ## Permissions
 
 | Permission | What it allows |
 |---|---|
-| `ocn:profile:read` | Read your OCNexus identity. |
-| `ocn:repo:read` | List the repositories your account is authorized for. |
-| `ocn:usage:read` | Reserved for usage reporting. No tool uses it yet. |
-
-Each permission is granted when you approve it at sign-in. Your client only lists the tools that your approved permissions allow.
+| `ocn:bus:use` | Create and test seats, exchange messages, check receipts and validate a spec without running a build. |
 
 ## Security
 
